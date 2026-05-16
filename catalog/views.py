@@ -4,6 +4,7 @@ from django.contrib.auth.views import LoginView, LogoutView
 from django.shortcuts import get_object_or_404
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, ListView, DetailView, UpdateView, DeleteView
+from django.contrib.auth.models import Group  # ← Agrega esta línea
 
 from .forms import ProductoForm, RegistroForm
 from .models import Producto
@@ -25,6 +26,11 @@ class RegisterView(CreateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
+        
+        # Asignar automáticamente al grupo "Lectores"
+        grupo_lectores, _ = Group.objects.get_or_create(name='Lectores')
+        self.object.groups.add(grupo_lectores)
+        
         messages.success(self.request, 'Registro completado. Ya puedes iniciar sesión.')
         return response
 
