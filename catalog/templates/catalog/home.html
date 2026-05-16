@@ -1,0 +1,55 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}Bienvenido - Catálogo{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Bienvenido al catálogo de productos</h1>
+        <p class="col-md-8 fs-4">Administra tus productos con permisos basados en roles, autenticación y una interfaz responsiva.</p>
+        <div class="mt-4">
+            {% if user.is_authenticated %}
+                <a class="btn btn-primary btn-lg me-2" href="{% url 'catalog:product_list' %}">Ver mis productos</a>
+                <a class="btn btn-outline-secondary btn-lg" href="{% url 'logout' %}">Cerrar sesión</a>
+            {% else %}
+                <a class="btn btn-primary btn-lg me-2" href="{% url 'login' %}">Iniciar sesión</a>
+                <a class="btn btn-outline-secondary btn-lg" href="{% url 'register' %}">Registrarse</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<div class="row gy-4">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">CRUD completo</h5>
+                <p class="card-text">Crea, visualiza, edita y elimina productos desde una sola aplicación.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Autenticación</h5>
+                <p class="card-text">Inicia sesión, regístrate y protege las vistas con acceso basado en roles.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Permisos y grupos</h5>
+                <p class="card-text">Controla quién puede ver, crear, editar o eliminar productos.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="mt-5">
+    <h2>Prueba los permisos</h2>
+    <ul>
+        <li>Administradores: pueden ver, crear, editar y eliminar productos.</li>
+        <li>Editores: pueden ver, crear y editar productos, pero no eliminar.</li>
+        <li>Lectores: solo pueden ver productos.</li>
+    </ul>
+</div>
+{% endblock %}

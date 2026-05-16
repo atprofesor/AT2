@@ -1,0 +1,48 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}Mis productos{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Mis productos</h1>
+    {% if perms.catalog.add_producto %}
+    <a class="btn btn-success" href="{% url 'catalog:product_create' %}">Nuevo producto</a>
+    {% endif %}
+</div>
+{% if productos.exists %}
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Creado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for producto in productos %}
+            <tr>
+                <td><a href="{% url 'catalog:product_detail' producto.id %}">{{ producto.nombre }}</a></td>
+                <td>${{ producto.precio }}</td>
+                <td>{{ producto.stock }}</td>
+                <td>{{ producto.fecha_creacion|date:'d/m/Y H:i' }}</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary me-1" href="{% url 'catalog:product_detail' producto.id %}">Ver</a>
+                    {% if perms.catalog.change_producto %}
+                    <a class="btn btn-sm btn-outline-secondary me-1" href="{% url 'catalog:product_update' producto.id %}">Editar</a>
+                    {% endif %}
+                    {% if perms.catalog.delete_producto %}
+                    <a class="btn btn-sm btn-outline-danger" href="{% url 'catalog:product_delete' producto.id %}">Eliminar</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p>No hay productos. Usa el botón para crear uno nuevo.</p>
+{% endif %}
+{% endblock %}

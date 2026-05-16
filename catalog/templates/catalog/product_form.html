@@ -1,0 +1,22 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}Formulario de producto{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h1 class="card-title mb-4">
+            {% if view.object.pk %}Editar producto{% else %}Crear producto{% endif %}
+        </h1>
+
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a class="btn btn-secondary" href="{% url 'catalog:product_list' %}">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
